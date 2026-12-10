@@ -90,13 +90,21 @@ function renderCart(){
 }
 function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();renderCart()}
 function updateCheckoutTotal(){document.getElementById("checkoutTotal").textContent=money(total())}
+
+function toggleEsewaPayment(){
+ const selected=document.getElementById("payment").value;
+ document.getElementById("esewaPaymentBox").classList.toggle("hidden",selected!=="eSewa QR payment");
+}
+
 function buildOrder(){
  const lines=cartLines(); const name=document.getElementById("custName").value.trim(),phone=document.getElementById("custPhone").value.trim();
  if(!lines.length){alert("Your cart is empty.");return null}
  if(!name||!phone){alert("Please enter your name and phone number.");return null}
  const payment=document.getElementById("payment").value;
+ const transactionId=document.getElementById("esewaTxnId").value.trim();
+ if(payment==="eSewa QR payment" && !transactionId){alert("Please enter your eSewa transaction ID after making the payment.");return null}
  const items=lines.map(x=>`• ${x.p.name} — ${x.qty} × ${money(x.p.price)} = ${money(x.qty*x.p.price)}`).join("\n");
- return {name,phone,address:document.getElementById("custAddress").value.trim(),payment,note:document.getElementById("custNote").value.trim(),items,total:total(),created:new Date().toISOString()};
+ return {name,phone,address:document.getElementById("custAddress").value.trim(),payment,transactionId,note:document.getElementById("custNote").value.trim(),items,total:total(),created:new Date().toISOString()};
 }
 const ORDER_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEo-Yxe9pfgxU9qdF6eXn9_m8hSFlIxC8GRdqWiK9qcA8mmSKlopBurzYuyl5-lnGNEA/exec";
 async function placeOrder(toWhatsApp){
@@ -112,7 +120,7 @@ async function placeOrder(toWhatsApp){
    orderId,
    customerName:order.name,
    phone:order.phone,
-   products:order.items + (order.address ? "\\nAddress/Pickup: "+order.address : "") + (order.note ? "\\nNote: "+order.note : ""),
+   products:order.items + (order.address ? "\\nAddress/Pickup: "+order.address : "") + (order.note ? "\\nNote: "+order.note : "") + (order.transactionId ? "\\neSewa Transaction ID: "+order.transactionId : ""),
    total:order.total,
    paymentMethod:order.payment
  };
@@ -132,5 +140,5 @@ async function placeOrder(toWhatsApp){
 }
 function openWhatsApp(message){window.open("https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent(message),"_blank")}
 document.getElementById("year").textContent=new Date().getFullYear();
-renderCategories();renderProducts();updateCartCount();
+renderCategories();renderProducts();updateCartCount();toggleEsewaPayment();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
