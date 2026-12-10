@@ -30,10 +30,10 @@ const PRODUCTS = [
  {id:27,name:"1 Ply Medium Cone (Local)",category:"Dhago & Accessories",price:75,unit:"Wholesale price",emoji:"🧵"},
  {id:28,name:"Overlock Dhaga Black",category:"Dhago & Accessories",price:430,unit:"Per kg",emoji:"🪡"},
  {id:29,name:"Overlock Dhaga White",category:"Dhago & Accessories",price:390,unit:"Per kg",emoji:"🪡"},
- {id:30,name:"X Dori",category:"Dhago & Accessories",price:5.5,unit:"Wholesale price",emoji:"〰️"},
+ {id:30,name:"X Dori",category:"Dhago & Accessories",price:5.5,unit:"Per pcs",emoji:"〰️"},
  {id:31,name:"Tack Dori",category:"Dhago & Accessories",price:200,unit:"Wholesale price",emoji:"〰️"},
  {id:32,name:"Plain Button",category:"Dhago & Accessories",price:1500,unit:"Wholesale price",emoji:"🔘"},
- {id:33,name:"Jeans Button",category:"Dhago & Accessories",price:900,unit:"Wholesale price",emoji:"🔘"},
+ {id:33,name:"Jeans Button",category:"Dhago & Accessories",price:900,unit:"Per pcs",emoji:"🔘"},
  {id:34,name:"Size Label Small",category:"Dhago & Accessories",price:500,unit:"Wholesale price",emoji:"🏷️"},
  {id:35,name:"Size Label Big",category:"Dhago & Accessories",price:600,unit:"Wholesale price",emoji:"🏷️"},
  {id:36,name:"Panda Chak",category:"Dhago & Accessories",price:250,unit:"Wholesale price",emoji:"🧷"},
@@ -85,7 +85,7 @@ function total(){return cartLines().reduce((s,x)=>s+x.p.price*x.qty,0)}
 function renderCart(){
  const lines=cartLines(); const box=document.getElementById("cartItems");
  document.getElementById("cartSub").textContent=lines.length+" product types";
- box.innerHTML=lines.length?lines.map(({p,qty})=>`<div class="cartline"><div><b>${p.name}</b><div class="tiny muted">${money(p.price)} × ${qty} ${[28,29].includes(p.id)?"kg":""}</div></div><div class="qty">${[28,29].includes(p.id)?`<input type="number" min="1" max="100" step="0.1" value="${qty}" onchange="updateKgQty(${p.id},this.value)" style="width:78px;padding:7px;border:1px solid #ccc;border-radius:8px">`: `<button onclick="changeQty(${p.id},-1)">−</button>${qty}<button onclick="changeQty(${p.id},1)">More</button>`}<button onclick="removeFromCart(${p.id})">Remove</button></div><b>${money(p.price*qty)}</b></div>`).join(""):`<div class="empty">Your cart is empty. Add some products first.</div>`;
+ box.innerHTML=lines.length?lines.map(({p,qty})=>`<div class="cartline"><div><b>${p.name}</b><div class="tiny muted">${money(p.price)} × ${qty} ${[28,29].includes(p.id)?"kg":[30,33].includes(p.id)?"pcs":""}</div></div><div class="qty">${[28,29].includes(p.id)?`<input type="number" min="1" max="100" step="0.1" value="${qty}" onchange="updateKgQty(${p.id},this.value)" style="width:78px;padding:7px;border:1px solid #ccc;border-radius:8px">`: `<button onclick="changeQty(${p.id},-1)">−</button>${qty}<button onclick="changeQty(${p.id},1)">More</button>`}<button onclick="removeFromCart(${p.id})">Remove</button></div><b>${money(p.price*qty)}</b></div>`).join(""):`<div class="empty">Your cart is empty. Add some products first.</div>`;
  document.getElementById("cartTotal").textContent=money(total());
 }
 function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();renderCart()}
@@ -105,7 +105,7 @@ function buildOrder(){
  const payment=document.getElementById("payment").value;
  const transactionId=document.getElementById("esewaTxnId").value.trim();
  if(payment==="eSewa QR payment" && !transactionId){alert("Please enter your eSewa transaction ID after making the payment.");return null}
- const items=lines.map(x=>`• ${x.p.name} — ${x.qty} × ${money(x.p.price)} = ${money(x.qty*x.p.price)}`).join("\n");
+ const items=lines.map(x=>`• ${x.p.name} — ${x.qty} ${[28,29].includes(x.p.id)?"kg":[30,33].includes(x.p.id)?"pcs":"pcs"} × ${money(x.p.price)} = ${money(x.qty*x.p.price)}`).join("\n");
  return {name,phone,address:document.getElementById("custAddress").value.trim(),payment,transactionId,note:document.getElementById("custNote").value.trim(),items,total:total(),created:new Date().toISOString()};
 }
 const ORDER_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEo-Yxe9pfgxU9qdF6eXn9_m8hSFlIxC8GRdqWiK9qcA8mmSKlopBurzYuyl5-lnGNEA/exec";
