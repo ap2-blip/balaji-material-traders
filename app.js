@@ -98,17 +98,37 @@ function buildOrder(){
  const items=lines.map(x=>`• ${x.p.name} — ${x.qty} × ${money(x.p.price)} = ${money(x.qty*x.p.price)}`).join("\n");
  return {name,phone,address:document.getElementById("custAddress").value.trim(),payment,note:document.getElementById("custNote").value.trim(),items,total:total(),created:new Date().toISOString()};
 }
-function placeOrder(toWhatsApp){
+const ORDER_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEo-Yxe9pfgxU9qdF6eXn9_m8hSFlIxC8GRdqWiK9qcA8mmSKlopBurzYuyl5-lnGNEA/exec";
+async function placeOrder(toWhatsApp){
  const order=buildOrder();if(!order)return;
  const message=`BALAJI MATERIAL TRADERS – ORDER\nName: ${order.name}\nPhone: ${order.phone}\nAddress/Pickup: ${order.address||"Not provided"}\n\nITEMS\n${order.items}\n\nTOTAL: ${money(order.total)}\nPayment: ${order.payment}\nNote: ${order.note||"None"}\n\nPlease confirm availability and order.`;
  if(toWhatsApp){
    openWhatsApp(message);
    document.getElementById("successText").textContent="Your WhatsApp order message is ready. Press Send in WhatsApp to deliver it to the shop.";
- }else{
-   const saved=JSON.parse(localStorage.getItem("balajiCustomerOrders")||"[]");saved.push(order);localStorage.setItem("balajiCustomerOrders",JSON.stringify(saved));
-   document.getElementById("successText").textContent="Your order has been saved on this device as a demo. To make sure the shop receives it, also send it through WhatsApp.";
+   cart={};save();showPage("success");return;
  }
- cart={};save();showPage("success");
+ const orderId="BTM-"+Date.now();
+ const payload={
+   orderId,
+   customerName:order.name,
+   phone:order.phone,
+   products:order.items + (order.address ? "\\nAddress/Pickup: "+order.address : "") + (order.note ? "\\nNote: "+order.note : ""),
+   total:order.total,
+   paymentMethod:order.payment
+ };
+ try{
+   await fetch(ORDER_SCRIPT_URL,{
+     method:"POST",
+     mode:"no-cors",
+     headers:{"Content-Type":"text/plain;charset=utf-8"},
+     body:JSON.stringify(payload)
+   });
+   document.getElementById("successText").textContent="Your order request has been sent to the shop system. The shop will confirm your order and payment. If you do not hear back, please contact us on WhatsApp.";
+   cart={};save();showPage("success");
+ }catch(error){
+   alert("Could not send your order. Please send it through WhatsApp instead.");
+   openWhatsApp(message);
+ }
 }
 function openWhatsApp(message){window.open("https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent(message),"_blank")}
 document.getElementById("year").textContent=new Date().getFullYear();
