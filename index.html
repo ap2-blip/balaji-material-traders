@@ -41,6 +41,7 @@ label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px}
 .tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:6;padding:8px max(8px,calc((100vw - 600px)/2));padding-bottom:max(8px,env(safe-area-inset-bottom))}
 .tabs button{flex:1;border:0;background:transparent;color:#66736b;padding:8px 3px;font-size:11px}.tabs button b{display:block;font-size:18px;font-weight:500}.tabs button.active{color:var(--green);font-weight:800}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
+.esewa-pay{max-width:100%}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product .visual{height:150px}main{padding-top:28px}.hero{padding:34px}.tabs{max-width:520px;margin:auto;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
@@ -69,8 +70,17 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
     <label>Your name *</label><input id="custName" placeholder="Full name">
     <label>Phone number *</label><input id="custPhone" inputmode="tel" placeholder="98XXXXXXXX">
     <label>Delivery / pickup details</label><textarea id="custAddress" rows="2" placeholder="Address or write Shop pickup"></textarea>
-    <label>Payment method</label><select id="payment"><option>Cash on pickup / delivery</option><option>Online payment (eSewa / Khalti – details to be confirmed)</option></select>
-    <div class="notice" style="margin-top:12px">Online payment is currently a manual arrangement. We will confirm the payment details with you before you pay. Do not send money to an unverified number.</div>
+    <label>Payment method</label><select id="payment" onchange="toggleEsewaPayment()"><option>Cash on pickup / delivery</option><option>eSewa QR payment</option></select>
+    <div id="esewaPaymentBox" class="panel hidden" style="margin:12px 0;background:#f8fbf8;text-align:center">
+      <h3 style="margin:2px 0 6px">Pay with eSewa</h3>
+      <p class="tiny muted" style="margin:0 0 8px">Scan this QR using eSewa and pay the exact order total shown above.</p>
+      <img src="./esewa-qr.svg" alt="eSewa QR for Munna Kumar Sah, 9828302735" style="display:block;width:min(100%,290px);height:auto;margin:8px auto;background:white;padding:8px;border-radius:12px">
+      <strong>Munna Kumar Sah</strong><br><span class="muted">eSewa ID: 9828302735</span>
+      <label for="esewaTxnId" style="text-align:left">eSewa Transaction ID *</label>
+      <input id="esewaTxnId" placeholder="Enter transaction ID after payment" autocomplete="off">
+      <p class="tiny muted" style="margin:8px 0 0">Your order will remain Pending until the shop checks the payment in its eSewa account. Do not pay twice.</p>
+    </div>
+    <div class="notice" style="margin-top:12px">Never share your eSewa MPIN or OTP. The shop will verify payments manually before marking an order Paid.</div>
     <label>Order note (optional)</label><textarea id="custNote" rows="2" placeholder="Colour, size, brand or other instructions"></textarea>
     <div class="row" style="margin-top:14px"><strong>Grand total</strong><div class="total" id="checkoutTotal">Rs. 0</div></div>
     <button class="btn primary" style="width:100%;margin-top:14px" onclick="placeOrder(false)">Place order in app</button>
