@@ -1,17 +1,55 @@
 // Edit the sample products below with your real product names, rates and units.
 const SHOP_WHATSAPP = "9779828302735";
 const PRODUCTS = [
- {id:1,name:"Indian Elastic 1.5 inch",category:"Indian Elastic",price:350,unit:"per roll / confirm unit",emoji:"🧵",note:"Sample price – verify before publishing"},
- {id:2,name:"Indian Elastic 1.75 inch",category:"Indian Elastic",price:410,unit:"per roll / confirm unit",emoji:"🧵",note:"Sample price – verify before publishing"},
- {id:3,name:"Nepali Elastic 1 inch",category:"Nepali Elastic",price:195,unit:"per roll / confirm unit",emoji:"🧶",note:"Sample price – verify before publishing"},
- {id:4,name:"Overlock Thread – White",category:"Overlock Thread",price:390,unit:"per cone / confirm unit",emoji:"🪡",note:"Sample price – verify before publishing"},
- {id:5,name:"Overlock Thread – Black",category:"Overlock Thread",price:430,unit:"per cone / confirm unit",emoji:"🪡",note:"Sample price – verify before publishing"},
- {id:6,name:"Jambu Cone Dhaga – 2 Ply",category:"Jambu Dhaga",price:170,unit:"per cone / confirm unit",emoji:"🧵",note:"Sample price – verify before publishing"},
- {id:7,name:"Jambu Cone Dhaga – 1 Ply",category:"Jambu Dhaga",price:180,unit:"per cone / confirm unit",emoji:"🧵",note:"Sample price – verify before publishing"},
- {id:8,name:"X Dori",category:"Dori",price:5.5,unit:"per piece / confirm unit",emoji:"〰️",note:"Sample price – verify before publishing"},
- {id:9,name:"Premium Dori",category:"Dori",price:0,unit:"Contact shop for price",emoji:"〰️",note:"Price not yet entered"},
- {id:10,name:"Ziplock",category:"Ziplock & PP",price:0,unit:"Contact shop for price",emoji:"📦",note:"Price not yet entered"},
- {id:11,name:"PP Materials",category:"Ziplock & PP",price:0,unit:"Contact shop for price",emoji:"📦",note:"Price not yet entered"}
+ {id:1,name:"Indian Elastic GR & Galaxy 1.5 inch",category:"Indian Elastic",price:350,unit:"Wholesale price",emoji:"🧵"},
+ {id:2,name:"Indian Elastic GR & Galaxy 1.75 inch",category:"Indian Elastic",price:410,unit:"Wholesale price",emoji:"🧵"},
+ {id:3,name:"Indian Elastic GR 2 inch",category:"Indian Elastic",price:420,unit:"Wholesale price",emoji:"🧵"},
+ {id:4,name:"Indian Elastic 4TE Sawa 1.25 inch",category:"Indian Elastic",price:280,unit:"Wholesale price",emoji:"🧵"},
+ {id:5,name:"Indian Elastic 4TE 1 inch",category:"Indian Elastic",price:230,unit:"Wholesale price",emoji:"🧵"},
+ {id:6,name:"GFLEX Pawan ¾ inch",category:"Nepali Elastic",price:170,unit:"Wholesale price",emoji:"🧶"},
+ {id:7,name:"GFLEX 1 inch",category:"Nepali Elastic",price:195,unit:"Wholesale price",emoji:"🧶"},
+ {id:8,name:"GFLEX Sawa 1.25 inch",category:"Nepali Elastic",price:245,unit:"Wholesale price",emoji:"🧶"},
+ {id:9,name:"GFLEX 1.5 inch",category:"Nepali Elastic",price:295,unit:"Wholesale price",emoji:"🧶"},
+ {id:10,name:"GFLEX 1.75 inch",category:"Nepali Elastic",price:345,unit:"Wholesale price",emoji:"🧶"},
+ {id:11,name:"GFLEX 2 inch",category:"Nepali Elastic",price:395,unit:"Wholesale price",emoji:"🧶"},
+ {id:12,name:"Hatti Pawan ¾ inch",category:"Hatti Elastic",price:130,unit:"Wholesale price",emoji:"🧶"},
+ {id:13,name:"Hatti 1 inch",category:"Hatti Elastic",price:170,unit:"Wholesale price",emoji:"🧶"},
+ {id:14,name:"Hatti Sawa 1.25 inch",category:"Hatti Elastic",price:200,unit:"Wholesale price",emoji:"🧶"},
+ {id:15,name:"Hatti 1.5 inch",category:"Hatti Elastic",price:250,unit:"Wholesale price",emoji:"🧶"},
+ {id:16,name:"Hatti 1.75 inch",category:"Hatti Elastic",price:290,unit:"Wholesale price",emoji:"🧶"},
+ {id:17,name:"Hatti 2 inch",category:"Hatti Elastic",price:330,unit:"Wholesale price",emoji:"🧶"},
+ {id:18,name:"Anmol Pawan ¾ inch",category:"Anmol Elastic",price:160,unit:"Wholesale price",emoji:"🧶"},
+ {id:19,name:"Anmol Sawa 1.25 inch",category:"Anmol Elastic",price:230,unit:"Wholesale price",emoji:"🧶"},
+ {id:20,name:"Anmol 1.5 inch",category:"Anmol Elastic",price:265,unit:"Wholesale price",emoji:"🧶"},
+ {id:21,name:"Anmol 1.75 inch",category:"Anmol Elastic",price:310,unit:"Wholesale price",emoji:"🧶"},
+ {id:22,name:"Anmol 2 inch",category:"Anmol Elastic",price:355,unit:"Wholesale price",emoji:"🧶"},
+ {id:23,name:"5 No. Role Zipper",category:"Role Zipper",price:650,unit:"Wholesale price",emoji:"🤐"},
+ {id:24,name:"Jambu Cone Dhaga 2 Ply",category:"Dhago & Accessories",price:170,unit:"Wholesale price",emoji:"🧵"},
+ {id:25,name:"Jambu Cone 1 Ply",category:"Dhago & Accessories",price:180,unit:"Wholesale price",emoji:"🧵"},
+ {id:26,name:"1 Ply Medium Cone",category:"Dhago & Accessories",price:85,unit:"Wholesale price",emoji:"🧵"},
+ {id:27,name:"1 Ply Medium Cone (Local)",category:"Dhago & Accessories",price:75,unit:"Wholesale price",emoji:"🧵"},
+ {id:28,name:"Overlock Dhaga Black",category:"Dhago & Accessories",price:430,unit:"Wholesale price",emoji:"🪡"},
+ {id:29,name:"Overlock Dhaga White",category:"Dhago & Accessories",price:390,unit:"Wholesale price",emoji:"🪡"},
+ {id:30,name:"X Dori",category:"Dhago & Accessories",price:5.5,unit:"Wholesale price",emoji:"〰️"},
+ {id:31,name:"Tack Dori",category:"Dhago & Accessories",price:200,unit:"Wholesale price",emoji:"〰️"},
+ {id:32,name:"Plain Button",category:"Dhago & Accessories",price:1500,unit:"Wholesale price",emoji:"🔘"},
+ {id:33,name:"Jeans Button",category:"Dhago & Accessories",price:900,unit:"Wholesale price",emoji:"🔘"},
+ {id:34,name:"Size Label Small",category:"Dhago & Accessories",price:500,unit:"Wholesale price",emoji:"🏷️"},
+ {id:35,name:"Size Label Big",category:"Dhago & Accessories",price:600,unit:"Wholesale price",emoji:"🏷️"},
+ {id:36,name:"Panda Chak",category:"Dhago & Accessories",price:250,unit:"Wholesale price",emoji:"🧷"},
+ {id:37,name:"Tailor Number",category:"Dhago & Accessories",price:300,unit:"Wholesale price",emoji:"🏷️"},
+ {id:38,name:"Sticker Label",category:"Dhago & Accessories",price:200,unit:"Wholesale price",emoji:"🏷️"},
+ {id:39,name:"Silicon Dhaga",category:"Dhago & Accessories",price:200,unit:"Wholesale price",emoji:"🧵"},
+ {id:40,name:"Faishol Label Packet Wala",category:"Dhago & Accessories",price:1400,unit:"Wholesale price",emoji:"🏷️"},
+ {id:41,name:"XL / 2XL Kapda Wala",category:"Dhago & Accessories",price:50,unit:"Wholesale price",emoji:"🏷️"},
+ {id:42,name:"Trouser Pati",category:"Dhago & Accessories",price:1250,unit:"Wholesale price",emoji:"🧵"},
+ {id:43,name:"Trouser Pati Badka",category:"Dhago & Accessories",price:1500,unit:"Wholesale price",emoji:"🧵"},
+ {id:44,name:"PP per kg",category:"Dhago & Accessories",price:440,unit:"Wholesale price",emoji:"📦"},
+ {id:45,name:"1 Ply Small Cone",category:"Dhago & Accessories",price:45,unit:"Wholesale price",emoji:"🧵"},
+ {id:46,name:"1 Ply Small Cone (Local)",category:"Dhago & Accessories",price:40,unit:"Wholesale price",emoji:"🧵"},
+ {id:47,name:"Pattern Paper",category:"Dhago & Accessories",price:230,unit:"Wholesale price",emoji:"📄"},
+ {id:48,name:"Runner per kg",category:"Dhago & Accessories",price:850,unit:"Wholesale price",emoji:"🧵"},
+ {id:49,name:"Button Plastic Wala",category:"Dhago & Accessories",price:260,unit:"Wholesale price",emoji:"🔘"}
 ];
 let cart = JSON.parse(localStorage.getItem("balajiCart")||"{}");
 let activeCategory = "All";
@@ -33,7 +71,7 @@ function renderProducts(){
  const q=(document.getElementById("search").value||"").toLowerCase();
  const list=PRODUCTS.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(p.name+" "+p.category).toLowerCase().includes(q));
  document.getElementById("productCount").textContent=list.length+" items";
- document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="visual">${p.emoji}</div><div class="info"><div class="meta">${p.category}</div><h3>${p.name}</h3><div class="price">${p.price>0?money(p.price):"Ask for price"}</div><div class="unit">${p.price>0?p.unit:"Contact shop"}</div><button class="add" onclick="addToCart(${p.id})">${p.price>0?"+ Add to cart":"Ask price on WhatsApp"}</button></div></article>`).join(""):`<div class="empty">No matching products found.</div>`;
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="visual">${p.emoji}</div><div class="info"><div class="meta">${p.category}</div><h3>${p.name}</h3><div class="price">${p.price>0?money(p.price):"Ask for price"}</div><div class="unit">${p.price>0?p.unit:"Contact shop"}</div><button class="add" onclick="addToCart(${p.id})">${p.price>0?"Add to cart":"Ask price on WhatsApp"}</button></div></article>`).join(""):`<div class="empty">No matching products found.</div>`;
 }
 function addToCart(id){
  const p=PRODUCTS.find(x=>x.id===id); if(!p.price){openWhatsApp("Namaste, please share the price for "+p.name+".");return}
@@ -47,7 +85,7 @@ function total(){return cartLines().reduce((s,x)=>s+x.p.price*x.qty,0)}
 function renderCart(){
  const lines=cartLines(); const box=document.getElementById("cartItems");
  document.getElementById("cartSub").textContent=lines.length+" product types";
- box.innerHTML=lines.length?lines.map(({p,qty})=>`<div class="cartline"><div><b>${p.name}</b><div class="tiny muted">${money(p.price)} × ${qty}</div></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${qty}<button onclick="changeQty(${p.id},1)">+</button></div><b>${money(p.price*qty)}</b></div>`).join(""):`<div class="empty">Your cart is empty. Add some products first.</div>`;
+ box.innerHTML=lines.length?lines.map(({p,qty})=>`<div class="cartline"><div><b>${p.name}</b><div class="tiny muted">${money(p.price)} × ${qty}</div></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${qty}<button onclick="changeQty(${p.id},1)">More</button></div><b>${money(p.price*qty)}</b></div>`).join(""):`<div class="empty">Your cart is empty. Add some products first.</div>`;
  document.getElementById("cartTotal").textContent=money(total());
 }
 function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();renderCart()}
