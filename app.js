@@ -31,7 +31,7 @@ const PRODUCTS = [
  {id:28,name:"Overlock Dhaga Black",category:"Dhago & Accessories",price:430,unit:"Per kg",emoji:"🪡"},
  {id:29,name:"Overlock Dhaga White",category:"Dhago & Accessories",price:390,unit:"Per kg",emoji:"🪡"},
  {id:30,name:"X Dori",category:"Dhago & Accessories",price:5.5,unit:"Per pcs",emoji:"〰️"},
- {id:31,name:"Tack Dori",category:"Dhago & Accessories",price:200,unit:"Wholesale price",emoji:"〰️"},
+ {id:31,name:"Tag Dori",category:"Dhago & Accessories",price:200,unit:"Wholesale price",emoji:"〰️"},
  {id:32,name:"Plain Button",category:"Dhago & Accessories",price:1500,unit:"Wholesale price",emoji:"🔘"},
  {id:33,name:"Jeans Button",category:"Dhago & Accessories",price:0.90,unit:"Per pcs",emoji:"🔘"},
  {id:34,name:"Size Label Small",category:"Dhago & Accessories",price:500,unit:"Wholesale price",emoji:"🏷️"},
