@@ -91,6 +91,48 @@ footer{padding-bottom:30px}
 @media(min-width:650px){.product .visual{height:145px}.product:hover{transform:translateY(-3px);box-shadow:0 12px 25px #193e2b12;border-color:#d7e3d9}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* Product image layout fix: keep photos inside a fixed media area */
+.product{overflow:hidden;min-width:0}
+.product .visual{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:154px!important;
+  min-height:154px!important;
+  max-height:154px!important;
+  flex:0 0 154px!important;
+  overflow:hidden!important;
+  padding:10px!important;
+  background:#fff!important;
+  position:relative!important;
+}
+.product .visual img{
+  display:block!important;
+  position:static!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border-radius:8px;
+}
+.product .info{
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  background:#fff!important;
+  position:relative!important;
+  z-index:1!important;
+}
+.product .info h3{min-height:0!important;overflow-wrap:anywhere}
+.product .add{width:100%;margin-top:auto}
+@media(min-width:650px){
+  .product .visual{height:180px!important;min-height:180px!important;max-height:180px!important;flex-basis:180px!important}
+}
 </style>
 </head>
 <body>
